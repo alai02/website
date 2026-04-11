@@ -5,7 +5,7 @@ export default function Hero() {
     <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-orange-50 rounded-full blur-3xl opacity-60"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-sky-50 rounded-full blur-3xl opacity-60"></div>
         <div className="absolute -bottom-32 left-0 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-60"></div>
       </div>
 
@@ -13,8 +13,8 @@ export default function Hero() {
         <div className="animate-fade-in">
           <h1 className="font-display font-bold text-6xl lg:text-7xl tracking-tight text-primary mb-6">
             Hi, I&apos;m{' '}
-            <span className="bg-gradient-to-r from-secondary via-orange-600 to-red-600 bg-clip-text text-transparent">
-              Alex Lai
+            <span className="bg-gradient-to-r from-blue-200 via-blue-400 to-blue-600 bg-clip-text text-transparent">
+              Alex
             </span>
           </h1>
 
@@ -30,7 +30,7 @@ export default function Hero() {
           <div className="flex justify-center gap-12 pt-12 border-t border-gray-200/50">
             <div>
               <p className="text-2xl font-bold text-primary">8+</p>
-              <p className="text-gray-600 text-sm">Years Building Enterprise Solutions</p>
+              <p className="text-gray-600 text-sm">Years Building Solutions</p>
             </div>
             <div>
               <p className="text-2xl font-bold text-primary">5+</p>

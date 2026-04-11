@@ -20,10 +20,9 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-br from-secondary to-orange-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">A</span>
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-300 to-blue-600 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold">a.</span>
               </div>
-              <span className="font-bold text-lg">Alex Lai</span>
             </div>
             <p className="text-gray-400 text-sm">
               Engineering the future with code
@@ -45,9 +44,6 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#projects" className="hover:text-white transition-colors">
-                  Projects
-                </a>
               </li>
             </ul>
           </div>
@@ -117,7 +113,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
             <p>© {currentYear} Alex Lai. All rights reserved.</p>
             <p>
-              Designed &amp; built with Next.js and Tailwind CSS
+              Was just messing around with Vibe Coding to build this site - hope you like it!
             </p>
           </div>
         </div>

@@ -54,19 +54,19 @@ export default function About() {
             <div className="bg-white rounded-2xl p-8 lg:p-12 shadow-sm border border-gray-100">
               <div className="space-y-8">
                 <div>
-                  <p className="text-4xl font-bold bg-gradient-to-r from-secondary to-orange-600 bg-clip-text text-transparent mb-2">
+                  <p className="text-4xl font-bold bg-gradient-to-r from-blue-200 to-blue-600 bg-clip-text text-transparent mb-2">
                     8+
                   </p>
                   <p className="text-gray-600 text-lg">Years in enterprise software</p>
                 </div>
                 <div>
-                  <p className="text-4xl font-bold bg-gradient-to-r from-secondary to-orange-600 bg-clip-text text-transparent mb-2">
+                  <p className="text-4xl font-bold bg-gradient-to-r from-blue-200 to-blue-600 bg-clip-text text-transparent mb-2">
                     Scotiabank
                   </p>
                   <p className="text-gray-600 text-lg">Lead SWE on AI/ML Platform</p>
                 </div>
                 <div>
-                  <p className="text-4xl font-bold bg-gradient-to-r from-secondary to-orange-600 bg-clip-text text-transparent mb-2">
+                  <p className="text-4xl font-bold bg-gradient-to-r from-blue-200 to-blue-600 bg-clip-text text-transparent mb-2">
                     Guelph
                   </p>
                   <p className="text-gray-600 text-lg">B.Comp with Honors (2020)</p>

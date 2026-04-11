@@ -49,8 +49,8 @@ export default function CoopPage({ id }: CoopPageProps) {
         <div className="py-16 lg:py-20">
           <div className="max-w-4xl mx-auto px-6 lg:px-8">
             {/* Navigation tabs */}
-            <div className="mb-12 overflow-x-auto">
-              <div className="flex gap-2 min-w-max lg:flex-wrap">
+            <div className="mb-12">
+              <div className="flex gap-2 flex-wrap">
                 {sections.map(([key, section]) => (
                   <button
                     key={key}

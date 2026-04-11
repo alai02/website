@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         primary: '#0F172A',
-        secondary: '#F97316',
+        secondary: '#87CEEB',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
