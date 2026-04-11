@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import styles from './Footer.module.css'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -14,50 +15,42 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="bg-primary text-white py-12 lg:py-16">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <div className="grid md:grid-cols-5 gap-8 mb-8">
-          {/* Brand */}
+    <footer className={styles.footer}>
+      <div className={styles.footerInner}>
+        <div className={styles.footerGrid}>
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-300 to-blue-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">a.</span>
+            <div className={styles.brandLogoContainer}>
+              <div className={styles.brandLogoMark}>
+                <span>a.</span>
               </div>
             </div>
-            <p className="text-gray-400 text-sm">
-              Engineering the future with code
-            </p>
+            <p className={styles.footerText}>Engineering the future with code</p>
           </div>
 
-          {/* Navigation */}
           <div>
-            <h3 className="font-semibold mb-4">Navigation</h3>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li>
-                <a href="#about" className="hover:text-white transition-colors">
+            <h3 className={styles.footerHeading}>Navigation</h3>
+            <ul className={styles.footerList}>
+              <li className={styles.footerListItem}>
+                <a href="#about" className={styles.footerLink}>
                   About
                 </a>
               </li>
-              <li>
-                <a href="#experience" className="hover:text-white transition-colors">
+              <li className={styles.footerListItem}>
+                <a href="#experience" className={styles.footerLink}>
                   Experience
                 </a>
-              </li>
-              <li>
               </li>
             </ul>
           </div>
 
-          {/* Co-op Archive */}
           <div>
-            <h3 className="font-semibold mb-4 text-xs uppercase tracking-wide">Co-op Archive</h3>
-            <ul className="space-y-2 text-xs text-gray-400">
+            <h3 className={`${styles.footerHeading} ${styles.footerHeadingSmall}`}>
+              Co-op Archive
+            </h3>
+            <ul className={styles.footerList}>
               {coopExperiences.map((coop) => (
-                <li key={coop.slug}>
-                  <Link
-                    href={`/coop/${coop.slug}`}
-                    className="hover:text-white transition-colors"
-                  >
+                <li key={coop.slug} className={styles.footerListItem}>
+                  <Link href={`/coop/${coop.slug}`} className={styles.footerLink}>
                     {coop.title}
                   </Link>
                 </li>
@@ -65,26 +58,25 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Social */}
           <div>
-            <h3 className="font-semibold mb-4">Social</h3>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li>
+            <h3 className={styles.footerHeading}>Social</h3>
+            <ul className={styles.footerList}>
+              <li className={styles.footerListItem}>
                 <a
                   href="https://www.linkedin.com/in/alexlai02/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className={styles.footerLink}
                 >
                   LinkedIn
                 </a>
               </li>
-              <li>
+              <li className={styles.footerListItem}>
                 <a
                   href="https://github.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className={styles.footerLink}
                 >
                   GitHub
                 </a>
@@ -92,29 +84,25 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Quick Links */}
           <div>
-            <h3 className="font-semibold mb-4">Contact</h3>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li>
-                <a href="mailto:alexlai7704@gmail.com" className="hover:text-white transition-colors">
+            <h3 className={styles.footerHeading}>Contact</h3>
+            <ul className={styles.footerList}>
+              <li className={styles.footerListItem}>
+                <a href="mailto:alexlai7704@gmail.com" className={styles.footerLink}>
                   Email
                 </a>
               </li>
-              <li>
-                <span className="text-gray-500">Toronto, ON</span>
+              <li className={styles.footerListItem}>
+                <span style={{ color: '#64748b' }}>Toronto, ON</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-gray-800 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+        <div className={styles.footerDivider}>
+          <div className={styles.footerBottom}>
             <p>© {currentYear} Alex Lai. All rights reserved.</p>
-            <p>
-              Was just messing around with Vibe Coding to build this site - hope you like it!
-            </p>
+            <p>Was just messing around with Vibe Coding to build this site - hope you like it!</p>
           </div>
         </div>
       </div>

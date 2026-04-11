@@ -1,10 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { coopExperiences } from '@/data/coop-experiences'
+import styles from './CoopPage.module.css'
 
 interface CoopPageProps {
   id: string
@@ -27,69 +28,80 @@ export default function CoopPage({ id }: CoopPageProps) {
   }
 
   const sections = Object.entries(experience.sections)
-  const currentSection = experience.sections[activeSection]
+
+  useEffect(() => {
+    const syncHash = () => {
+      const hash = window.location.hash.replace('#', '')
+      if (hash && experience.sections[hash]) {
+        setActiveSection(hash)
+      }
+    }
+
+    syncHash()
+    window.addEventListener('hashchange', syncHash)
+    return () => window.removeEventListener('hashchange', syncHash)
+  }, [experience.sections])
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className={styles.container}>
       <Navigation />
 
-      <main className="pt-16">
+      <main className={styles.pageMain}>
         {/* Hero section with company accent color */}
-        <div className={`bg-gradient-to-r ${experience.accentColorClass} py-16 text-white`}>
-          <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-            <h1 className="font-display font-bold text-5xl lg:text-6xl mb-4">
-              {experience.company}
-            </h1>
-            <p className="text-xl mb-2">{experience.role}</p>
-            <p className="text-white/80">{experience.period}</p>
+        <div className={styles.hero} style={{ background: `linear-gradient(to right, ${experience.accentColor}, ${experience.accentColor})` }}>
+          <div className={styles.heroInner}>
+            <h1 className={styles.heroTitle}>{experience.company}</h1>
+            <p className={styles.heroSubtitle}>{experience.role}</p>
+            <p className={styles.heroPeriod}>{experience.period}</p>
           </div>
         </div>
 
         {/* Content section */}
-        <div className="py-16 lg:py-20">
-          <div className="max-w-4xl mx-auto px-6 lg:px-8">
+        <div className={styles.contentSection}>
+          <div className={styles.contentInner}>
             {/* Navigation tabs */}
-            <div className="mb-12">
-              <div className="flex gap-2 flex-wrap">
+            <div className={styles.tabs}>
+              <div className={styles.tabList}>
                 {sections.map(([key, section]) => (
-                  <button
+                  <a
                     key={key}
+                    href={`#${key}`}
                     onClick={() => setActiveSection(key)}
-                    className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 whitespace-nowrap ${
+                    className={`${styles.tabButton} ${activeSection === key ? styles.tabButtonActive : ''}`}
+                    style={
                       activeSection === key
-                        ? `bg-gradient-to-r ${experience.accentColorClass} text-white`
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
+                        ? { background: `linear-gradient(to right, ${experience.accentColor}, ${experience.accentColor})`, color: '#ffffff', borderColor: 'transparent' }
+                        : undefined
+                    }
                   >
                     {section.title}
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
 
             {/* Content */}
-            <div className="prose prose-lg max-w-none">
-              <h2 className={`text-3xl font-bold mb-6 bg-gradient-to-r ${experience.accentColorClass} bg-clip-text text-transparent`}>
-                {currentSection.title}
-              </h2>
-              <div className="text-gray-700 leading-relaxed whitespace-pre-wrap">
-                {currentSection.content}
-              </div>
+            <div className={styles.prose}>
+              {sections.map(([key, section]) => (
+                <section id={key} key={key} className={styles.sectionBlock}>
+                  <h2
+                    className={styles.sectionTitle}
+                    style={{ background: `linear-gradient(to right, ${experience.accentColor}, ${experience.accentColor})` }}
+                  >
+                    {section.title}
+                  </h2>
+                  <div className={styles.sectionText}>{section.content}</div>
+                </section>
+              ))}
             </div>
 
             {/* Navigation between experiences */}
-            <div className="mt-16 pt-8 border-t border-gray-200">
-              <div className="flex justify-between items-center">
-                <Link
-                  href="/#experience"
-                  className="text-gray-600 hover:text-gray-900 transition-colors"
-                >
+            <div className={styles.navigationFooter}>
+              <div className={styles.navigationFooterInner}>
+                <Link href="/#experience" className={styles.navLinkSecondary}>
                   ← Back to all experiences
                 </Link>
-                <Link
-                  href="/#experience"
-                  className="px-6 py-3 rounded-lg bg-primary text-white font-semibold hover:bg-gray-900 transition-colors"
-                >
+                <Link href="/#experience" className={styles.navButton}>
                   View main portfolio
                 </Link>
               </div>
